@@ -105,6 +105,7 @@ export default class ItemsViewModel {
 
     item.busy.value = false;
     this.items.value = [...items];
+    this.calculateSchedule();
   }
 
   calculateSchedule(startIdx = 0) {
