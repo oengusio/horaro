@@ -51,7 +51,7 @@
         "symfony/string": ">=8.2",
         "symfony/translation": ">=8.1.12",
         "symfony/twig-bundle": "*",
-        "symfony/ux-vue": "^2.36.3",
+        "symfony/ux-vue": "^3.8.0",
         "symfony/validator": ">=8.1.13",
         "symfony/web-link": ">=8.2",
         "symfony/yaml": ">=8.1.13",
