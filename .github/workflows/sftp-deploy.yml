@@ -101,4 +101,5 @@ jobs:
             php bin/console cache:clear
 
             # and go!
-            ln -sdf ${{ env.HORARO_DEPLOY_PATH }} ~/domains/test.horaro.net/public_html
+            rm ~/domains/test.horaro.net/public_html
+            ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/test.horaro.net/public_html
