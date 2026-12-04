@@ -3,7 +3,8 @@ on:
   push:
     branches:
       - feat/sftp-deploy
-  workflow_dispatch:
+  release:
+    types: [ published ]
 
 env:
   #HORARO_VERSION: ${{ github.ref_name }}
