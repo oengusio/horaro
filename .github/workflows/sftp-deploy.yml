@@ -54,6 +54,7 @@ jobs:
           EOL
 
           cat ./.env
+          rm -rf tests/ docs/
           ls -hal
 
       - name: "Deploy to server"
@@ -87,19 +88,14 @@ jobs:
 
             composer install --no-dev --no-progress --no-suggest --prefer-dist --ignore-platform-reqs --optimize-autoloader
 
-            pwd
-
             ls -hal
 
             sleep 1
 
             php bin/console asset-map:compile
-
-            pwd
-
             php bin/console cache:clear
 
-            pwd
+            php -v
 
             sleep 1
 
