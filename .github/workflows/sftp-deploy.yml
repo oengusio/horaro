@@ -95,7 +95,7 @@ jobs:
             min_dirs=3
 
             if [ $(find . -maxdepth 1 -name 'deploy*' -type d | wc -l) -ge $min_dirs ]; then
-              rm $(ls -t1 | tail -n 1)
+              rm -r $(ls -t1 | tail -n 1)
             else
                 echo "Less than 3 deployments found, not deleting any"
             fi
