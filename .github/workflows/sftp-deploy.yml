@@ -48,7 +48,7 @@ jobs:
           EOL
 
           cat ./.env
-          rm -rf tests/ docs/ .idea/
+          rm -rf tests/ docs/ .idea/ Dockerfile .dockerignore .editorconfig .env.dev .env.test docker-compose.yml README.md
           ls -hal
 
       - name: "Deploy to server"
@@ -88,7 +88,7 @@ jobs:
 
             # and go!
             rm ~/domains/${{ env.HORARO_DOMAIN }}/public_html
-            ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/${{ env.HORARO_DOMAIN }}/public_html
+            ln -sf ${{ env.HORARO_DEPLOY_PATH }}/public/ ~/domains/${{ env.HORARO_DOMAIN }}/public_html
 
             # Delete old deployments
             cd ~/domains/${{ env.HORARO_DOMAIN }}/versions
