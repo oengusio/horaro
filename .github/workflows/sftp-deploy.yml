@@ -27,12 +27,6 @@ jobs:
       cancel-in-progress: true
 
     steps:
-      - name: Set version
-        run: |
-          HORARO_VERSION="$(git describe --tags --always)"
-          echo ${{ env.HORARO_VERSION }}
-          echo "HORARO_VERSION=${HORARO_VERSION}" >> $GITHUB_ENV
-
 #      - name: Maintenance mode on the old instance
 #        uses: appleboy/ssh-action@v1
 #        with:
@@ -47,6 +41,12 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: true
+
+      - name: Set version
+        run: |
+          HORARO_VERSION="$(git describe --tags --always)"
+          echo ${{ env.HORARO_VERSION }}
+          echo "HORARO_VERSION=${HORARO_VERSION}" >> $GITHUB_ENV
 
       - name: create .env file and remove useless files
         run: |
