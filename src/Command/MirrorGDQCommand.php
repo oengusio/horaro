@@ -20,7 +20,7 @@ class MirrorGDQCommand
     {
     }
 
-    private function writeCSV(string $csv, string $filename)
+    private function writeCSV(string $csv, string $filename): void
     {
         $currentHash = sha1($csv);
 
@@ -57,27 +57,27 @@ class MirrorGDQCommand
         $csv = "Name;Runners;Run Time;Category;Host;Setup Time\n";
 
         foreach ($data->schedule as $item) {
-            $length = $item->run_time;
+            $length = $item->run_time ?? $item->length;
             if ($length === '0') {
                 $length = '';
             }
 
-            $setup = $item->setup_time;
+            $setup = $item->setup_time ?? '0';
             if ($setup === '0') {
                 $setup = '';
             }
 
-            $name = $item->display_name;
-            $category = $item->category;
+            $name = $item->display_name ?? 'Interview';
+            $category = $item->category ?? $item->topic;
 
             $runners = [];
-            foreach ($item->runners as $runner) {
+            foreach ($item->runners ?? [] as $runner) {
                 $runners[] = $runner->name;
             }
             $runners = implode(', ', $runners);
 
             $hosts = [];
-            foreach ($item->hosts as $host) {
+            foreach ($item->hosts ?? $item->interviewers ?? [] as $host) {
                 $hosts[] = $host->name;
             }
             $hosts = implode(', ', $hosts);
