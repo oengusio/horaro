@@ -48,7 +48,7 @@ jobs:
           echo ${{ env.HORARO_VERSION }}
           echo "HORARO_VERSION=${HORARO_VERSION}" >> $GITHUB_ENV
 
-      - name: create .env file and remove useless files
+      - name: create .env and version files & clean
         run: |
           echo ${{ env.HORARO_VERSION }}
           git describe --tags --always > version
@@ -59,7 +59,19 @@ jobs:
           EOL
 
           cat ./.env
+          rm -rf assets .git .gitignore tests var docs
           ls -hal
+
+      - name: "Deploy to server"
+        uses: milanmk/actions-file-deployer@master
+        with:
+          sync: "full"
+          remote-protocol: "sftp"
+          remote-host: ${{ secrets.SSH_HOST }}
+          remote-user: ${{ secrets.SSH_USERNAME }}
+          ssh-private-key: ${{ secrets.SSH_KEY }}
+          remote-port: ${{ secrets.SSH_PORT }}
+          remote-path: ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
 
       - name: Execute remote SSH commands using SSH key
         uses: appleboy/ssh-action@v1
@@ -73,4 +85,4 @@ jobs:
             touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
             cd ~/domains/${{ env.HORARO_DOMAIN }}/
 
-            ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/test.html ~/domains/${{ env.HORARO_DOMAIN }}/public_html/test.html
+            mkdir -p ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/log ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/session ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/upload
