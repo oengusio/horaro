@@ -54,7 +54,7 @@ jobs:
           EOL
 
           cat ./.env
-          rm -rf tests/ docs/
+          rm -rf tests/ docs/ .idea/
           ls -hal
 
       - name: "Deploy to server"
@@ -84,20 +84,14 @@ jobs:
 
             # mkdir -p ${{ env.HORARO_DEPLOY_PATH }}/log ${{ env.HORARO_DEPLOY_PATH }}/tmp/session ${{ env.HORARO_DEPLOY_PATH }}/tmp/upload
 
-            sleep 1
-
             composer install --no-dev --no-progress --no-suggest --prefer-dist --ignore-platform-reqs --optimize-autoloader
 
             ls -hal
-
-            sleep 1
 
             php bin/console asset-map:compile
             php bin/console cache:clear
 
             php -v
-
-            sleep 1
 
             # and go!
             #rm ~/domains/${{ env.HORARO_DOMAIN }}/public_html
