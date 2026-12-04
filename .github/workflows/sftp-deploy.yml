@@ -11,13 +11,6 @@ env:
   HORARO_DOMAIN: test.horaro.net
 
 jobs:
-  # TODO:
-  # 0. Enable maintenance mode on the old instance
-  # 1. create new deployment folder on server with current version
-  # 2. Run composer install
-  # 3. Symlink config/parameters.yml
-  # 4. Run asset mapper
-  # 5. symlink public_html to current version
   publish_to_hosting:
     name: Push to shared hosting environment
     runs-on: ubuntu-latest
@@ -76,7 +69,6 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
           # premature optimalisation: use as little ssh connections as possible
-          # rm -rf assets tests var docs
           script: |
             touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
             ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/parameters.yml ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/config/parameters.yml
@@ -94,5 +86,13 @@ jobs:
             php -v
 
             # and go!
-            #rm ~/domains/${{ env.HORARO_DOMAIN }}/public_html
-            #ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/${{ env.HORARO_DOMAIN }}/public_html
+            rm ~/domains/${{ env.HORARO_DOMAIN }}/public_html
+            ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/${{ env.HORARO_DOMAIN }}/public_html
+
+            # Delete old deployments
+            min_dirs=3
+
+            [[ $(find . -maxdepth 1 -name 'deploy*' -type d | wc -l) -ge $min_dirs ]] &&
+            IFS= read -r -d $'\0' line < <(find . -maxdepth 1 -name 'deploy*' -type d -printf '%T@ %p\0' 2>/dev/null | sort -z -n)
+            file="${line#* }"
+            ls -lLd "$file"
