@@ -8,7 +8,7 @@ if (!defined('HORARO_ROOT')) {
     define('HORARO_ROOT', dirname(__DIR__));
 }
 
-$file = HORARO_ROOT.'/maintenance';
+$file = HORARO_ROOT.'/public/maintenance';
 
 if (file_exists($file)) {
     $allowedIPs = array_map('trim', file($file));
