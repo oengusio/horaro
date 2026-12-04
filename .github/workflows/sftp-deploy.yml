@@ -1,0 +1,54 @@
+name: Deploy to shared hosting over sftp
+on:
+  push:
+    branches:
+      - feat/sftp-deploy
+  workflow_dispatch: []
+
+env:
+  HORARO_VERSION: ${{ github.ref_name }}
+  HORARO_DOMAIN: test.horaro.net
+
+jobs:
+  # TODO:
+  # 1. create new deployment folder on server with current version
+  # 2. Run composer install
+  # 3. Symlink config/parameters.yml
+  # 4. Run asset mapper
+  # 5. symlink public_html to current version
+  publish_to_hosting:
+    name: Push to shared hosting environment
+    runs-on: ubuntu-latest
+
+    concurrency:
+      group: ${{ github.ref }}-prod
+      cancel-in-progress: true
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: create .env file
+        run: |
+          rm .env
+          cat >./.env <<EOL
+          APP_ENV=prod
+          APP_DEBUG=0
+          EOL
+
+          cat ./.env
+          ls -hal
+
+      - name: Execute remote SSH commands using SSH key
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            cd /domains/${{ env.HORARO_DOMAIN }}/
+
+            ln -s /domains/${{ env.HORARO_DOMAIN }}/config/test.html /domains/${{ env.HORARO_DOMAIN }}/public_html/test.html
