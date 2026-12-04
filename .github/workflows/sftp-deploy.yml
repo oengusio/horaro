@@ -91,14 +91,14 @@ jobs:
             ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/parameters.yml ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/config/parameters.yml
             cd ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
 
-
             mkdir -p ${{ env.HORARO_DEPLOY_PATH }}/log ${{ env.HORARO_DEPLOY_PATH }}/tmp/session ${{ env.HORARO_DEPLOY_PATH }}/tmp/upload
 
             composer install --no-dev --no-progress --no-suggest --prefer-dist --ignore-platform-reqs --optimize-autoloader
 
+            ls -hal
+
             php bin/console asset-map:compile
             php bin/console cache:clear
 
-            ls -hal
             # and go!
-            ln -sf ${{ env.HORARO_DEPLOY_PATH }} ~/domains/test.horaro.net/public_html
+            ln -sdf ${{ env.HORARO_DEPLOY_PATH }} ~/domains/test.horaro.net/public_html
