@@ -9,7 +9,7 @@ on:
 env:
   #HORARO_VERSION: ${{ github.ref_name }}
   HORARO_VERSION: not-set
-  HORARO_DOMAIN: test.horaro.net
+  HORARO_DOMAIN: horaro.net
 
 jobs:
   publish_to_hosting:
