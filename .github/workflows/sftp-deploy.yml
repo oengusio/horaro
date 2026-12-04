@@ -87,15 +87,22 @@ jobs:
 
             composer install --no-dev --no-progress --no-suggest --prefer-dist --ignore-platform-reqs --optimize-autoloader
 
+            pwd
+
             ls -hal
 
             sleep 1
 
             php bin/console asset-map:compile
+
+            pwd
+
             php bin/console cache:clear
+
+            pwd
 
             sleep 1
 
             # and go!
-            rm ~/domains/${{ env.HORARO_DOMAIN }}/public_html
-            ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/${{ env.HORARO_DOMAIN }}/public_html
+            #rm ~/domains/${{ env.HORARO_DOMAIN }}/public_html
+            #ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/${{ env.HORARO_DOMAIN }}/public_html
