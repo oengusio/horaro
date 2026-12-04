@@ -1,8 +1,5 @@
 name: Deploy to shared hosting over sftp
 on:
-  push:
-    branches:
-      - feat/sftp-deploy
   release:
     types: [ published ]
 
