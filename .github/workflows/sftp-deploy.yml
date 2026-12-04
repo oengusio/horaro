@@ -48,6 +48,11 @@ jobs:
           echo ${{ env.HORARO_VERSION }}
           echo "HORARO_VERSION=${HORARO_VERSION}" >> $GITHUB_ENV
 
+      - name: Set deploy path
+        run: |
+          HORARO_DEPLOY_PATH="/home/${{ secrets.SSH_USERNAME }}/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}"
+          echo "HORARO_DEPLOY_PATH=${HORARO_DEPLOY_PATH}" >> $GITHUB_ENV
+
       - name: create .env and version files & clean
         run: |
           echo ${{ env.HORARO_VERSION }}
@@ -83,10 +88,17 @@ jobs:
           # rm -rf assets tests var docs
           script: |
             touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
+            ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/parameters.yml ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/config/parameters.yml
             cd ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
 
+
+            mkdir -p ${{ env.HORARO_DEPLOY_PATH }}/log ${{ env.HORARO_DEPLOY_PATH }}/tmp/session ${{ env.HORARO_DEPLOY_PATH }}/tmp/upload
+
+            composer install --no-dev --no-progress --no-suggest --prefer-dist --ignore-platform-reqs --optimize-autoloader
+
+            php bin/console asset-map:compile
+            php bin/console cache:clear
+
             ls -hal
-
-            # echo test
-
-            mkdir -p ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/log ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/session ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/upload
+            # and go!
+            ln -sf ${{ env.HORARO_DEPLOY_PATH }} ~/domains/test.horaro.net/public_html
