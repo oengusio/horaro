@@ -27,16 +27,6 @@ jobs:
       cancel-in-progress: true
 
     steps:
-#      - name: Maintenance mode on the old instance
-#        uses: appleboy/ssh-action@v1
-#        with:
-#          host: ${{ secrets.SSH_HOST }}
-#          username: ${{ secrets.SSH_USERNAME }}
-#          key: ${{ secrets.SSH_KEY }}
-#          port: ${{ secrets.SSH_PORT }}
-#          script: |
-#            touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
-
       - name: Check out the repo
         uses: actions/checkout@v7
         with:
@@ -91,15 +81,21 @@ jobs:
             ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/parameters.yml ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/config/parameters.yml
             cd ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
 
-            mkdir -p ${{ env.HORARO_DEPLOY_PATH }}/log ${{ env.HORARO_DEPLOY_PATH }}/tmp/session ${{ env.HORARO_DEPLOY_PATH }}/tmp/upload
+            # mkdir -p ${{ env.HORARO_DEPLOY_PATH }}/log ${{ env.HORARO_DEPLOY_PATH }}/tmp/session ${{ env.HORARO_DEPLOY_PATH }}/tmp/upload
+
+            sleep 1
 
             composer install --no-dev --no-progress --no-suggest --prefer-dist --ignore-platform-reqs --optimize-autoloader
 
             ls -hal
 
+            sleep 1
+
             php bin/console asset-map:compile
             php bin/console cache:clear
 
+            sleep 1
+
             # and go!
-            rm ~/domains/test.horaro.net/public_html
-            ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/test.horaro.net/public_html
+            rm ~/domains/${{ env.HORARO_DOMAIN }}/public_html
+            ln -sf ${{ env.HORARO_DEPLOY_PATH }}/ ~/domains/${{ env.HORARO_DOMAIN }}/public_html
