@@ -70,7 +70,7 @@ jobs:
           remote-user: ${{ secrets.SSH_USERNAME }}
           ssh-private-key: ${{ secrets.SSH_KEY }}
           remote-port: ${{ secrets.SSH_PORT }}
-          remote-path: ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
+          remote-path: /home/${{ secrets.SSH_USERNAME }}/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
 
       - name: Execute remote SSH commands using SSH key
         uses: appleboy/ssh-action@v1
@@ -86,5 +86,7 @@ jobs:
             cd ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
 
             ls -hal
+
+            # echo test
 
             mkdir -p ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/log ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/session ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/upload
