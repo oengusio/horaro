@@ -6,11 +6,13 @@ on:
   workflow_dispatch:
 
 env:
-  HORARO_VERSION: ${{ github.ref_name }}
+  #HORARO_VERSION: ${{ github.ref_name }}
+  HORARO_VERSION: not-set
   HORARO_DOMAIN: test.horaro.net
 
 jobs:
   # TODO:
+  # 0. Enable maintenance mode on the old instance
   # 1. create new deployment folder on server with current version
   # 2. Run composer install
   # 3. Symlink config/parameters.yml
@@ -25,13 +27,31 @@ jobs:
       cancel-in-progress: true
 
     steps:
+      - name: Set version
+        run: |
+          HORARO_VERSION="$(git describe --tags --always)"
+          echo ${{ env.HORARO_VERSION }}
+          echo "HORARO_VERSION=${HORARO_VERSION}" >> $GITHUB_ENV
+
+#      - name: Maintenance mode on the old instance
+#        uses: appleboy/ssh-action@v1
+#        with:
+#          host: ${{ secrets.SSH_HOST }}
+#          username: ${{ secrets.SSH_USERNAME }}
+#          key: ${{ secrets.SSH_KEY }}
+#          port: ${{ secrets.SSH_PORT }}
+#          script: |
+#            touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
+
       - name: Check out the repo
         uses: actions/checkout@v7
         with:
           submodules: true
 
-      - name: create .env file
+      - name: create .env file and remove useless files
         run: |
+          echo ${{ env.HORARO_VERSION }}
+          git describe --tags --always > version
           rm .env
           cat >./.env <<EOL
           APP_ENV=prod
@@ -48,7 +68,9 @@ jobs:
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
+          # premature optimalisation: use as little ssh connections as possible
           script: |
+            touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
             cd ~/domains/${{ env.HORARO_DOMAIN }}/
 
             ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/test.html ~/domains/${{ env.HORARO_DOMAIN }}/public_html/test.html
