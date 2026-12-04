@@ -3,7 +3,7 @@ on:
   push:
     branches:
       - feat/sftp-deploy
-  workflow_dispatch: []
+  workflow_dispatch:
 
 env:
   HORARO_VERSION: ${{ github.ref_name }}
@@ -49,6 +49,6 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            cd /domains/${{ env.HORARO_DOMAIN }}/
+            cd ~/domains/${{ env.HORARO_DOMAIN }}/
 
-            ln -s /domains/${{ env.HORARO_DOMAIN }}/config/test.html /domains/${{ env.HORARO_DOMAIN }}/public_html/test.html
+            ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/test.html ~/domains/${{ env.HORARO_DOMAIN }}/public_html/test.html
