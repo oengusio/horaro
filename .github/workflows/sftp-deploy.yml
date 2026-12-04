@@ -59,7 +59,6 @@ jobs:
           EOL
 
           cat ./.env
-          rm -rf assets .git .gitignore tests var docs
           ls -hal
 
       - name: "Deploy to server"
@@ -81,8 +80,11 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
           # premature optimalisation: use as little ssh connections as possible
+          # rm -rf assets tests var docs
           script: |
             touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
-            cd ~/domains/${{ env.HORARO_DOMAIN }}/
+            cd ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}
+
+            ls -hal
 
             mkdir -p ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/log ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/session ~/domains/${{ env.HORARO_DOMAIN }}/deploy_${{ env.HORARO_VERSION }}/tmp/upload
