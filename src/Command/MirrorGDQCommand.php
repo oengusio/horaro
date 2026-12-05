@@ -39,6 +39,18 @@ class MirrorGDQCommand
         file_put_contents($filename, $csv);
     }
 
+    private function getName(object $item): ?string {
+        if ($item->display_name) {
+            return $item->display_name;
+        }
+
+        if ($item->name) {
+            return $item->name;
+        }
+
+        return null;
+    }
+
     public function __invoke(
         #[Argument('Horaro schedule id')] int $horaroScheduleId,
         #[Argument('GDQ schedule id')] int    $gdqScheduleId,
@@ -47,10 +59,10 @@ class MirrorGDQCommand
     {
         mb_internal_encoding('UTF-8');
 
-        $data = json_decode(file_get_contents("https://gamesdonequick.com/api/schedule/" . $gdqScheduleId));
+        $data = json_decode(file_get_contents("https://gamesdonequick.com/api/schedule/$gdqScheduleId"));
 
         if (!isset($data->schedule)) {
-            $output->writeln("No schedule found in response.");
+            $output->writeln('No schedule found in response.');
             return Command::INVALID;
         }
 
@@ -67,7 +79,7 @@ class MirrorGDQCommand
                 $setup = '';
             }
 
-            $name = $item->display_name ?? 'Interview';
+            $name = $this->getName($item) ?? 'Interview';
             $category = $item->category ?? $item->topic;
 
             $runners = [];
@@ -85,7 +97,7 @@ class MirrorGDQCommand
             $checkpoint = in_array('checkpoint', $item->tags);
             if ($checkpoint) {
                 $runners = '';
-            } else {
+            } else if ($item->type !== 'interview') {
                 $category = $category . ' — ' . $item->console;
             }
 
