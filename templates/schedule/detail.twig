@@ -11,7 +11,7 @@
 <nav aria-label="breadcrumb">
 <ol class="breadcrumb h-jail">
 	<li class="breadcrumb-item"><a href="/-/home">Home</a></li>
-	<li class="breadcrumb-item"><a href="/-/events/{{ schedule.event.id|obscurify('event') }}">{{ schedule.event.name|shorten(45) }}</a></li>
+	<li class="breadcrumb-item"><a href="/-/events/{{ event_e }}">{{ schedule.event.name|shorten(45) }}</a></li>
 	<li class="breadcrumb-item active">{{ schedule.name|shorten(45) }}</li>
 </ol>
 </nav>
@@ -27,15 +27,15 @@
 				<i class="fa-solid fa-gear"></i> Actions
 			</button>
 			<div class="dropdown-menu" role="menu">
-				<a class="dropdown-item" href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/edit"><i class="fa-regular fa-calendar-days"></i> Edit schedule…</a>
-				<a class="dropdown-item" href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/columns/edit"><i class="fa-solid fa-table-columns"></i> Edit columns…</a>
+				<a class="dropdown-item" href="/-/events/{{ event_e }}/schedules/{{ schedule.id|obscurify('schedule') }}/edit"><i class="fa-regular fa-calendar-days"></i> Edit schedule…</a>
+				<a class="dropdown-item" href="/-/events/{{ event_e }}/schedules/{{ schedule.id|obscurify('schedule') }}/columns/edit"><i class="fa-solid fa-table-columns"></i> Edit columns…</a>
 				<div class="dropdown-divider"></div>
-				<a class="dropdown-item" href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=json"><i class="fa-solid fa-floppy-disk"></i> Export as JSON</a>
-				<a class="dropdown-item" href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=xml"><i class="fa-solid fa-floppy-disk"></i> Export as XML</a>
-				<a class="dropdown-item" href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=ical"><i class="fa-solid fa-floppy-disk"></i> Export as iCal</a>
-				<a class="dropdown-item" href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=csv"><i class="fa-solid fa-floppy-disk"></i> Export as CSV</a>
+				<a class="dropdown-item" href="/-/events/{{ event_e }}/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=json"><i class="fa-solid fa-floppy-disk"></i> Export as JSON</a>
+				<a class="dropdown-item" href="/-/events/{{ event_e }}/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=xml"><i class="fa-solid fa-floppy-disk"></i> Export as XML</a>
+				<a class="dropdown-item" href="/-/events/{{ event_e }}/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=ical"><i class="fa-solid fa-floppy-disk"></i> Export as iCal</a>
+				<a class="dropdown-item" href="/-/events/{{ event_e }}/schedules/{{ schedule.id|obscurify('schedule') }}/export?format=csv"><i class="fa-solid fa-floppy-disk"></i> Export as CSV</a>
 				<div class="dropdown-divider"></div>
-				<a class="dropdown-item" href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/import"><i class="fa-solid fa-upload"></i> Import…</a>
+				<a class="dropdown-item" href="/-/events/{{ event_e }}/schedules/{{ schedule.id|obscurify('schedule') }}/import"><i class="fa-solid fa-upload"></i> Import…</a>
 			</div>
 		</div>
 	</div>
@@ -70,6 +70,7 @@ window.scheduleColumns = [
 // Welcome to the dirtiest hacks, today we will just say fuck it because the application does not have access to the column names
 window.optionsColumnId = '{{ optionsColumnId }}';
 window.scheduleId = '{{ schedule.id|obscurify('schedule') }}';
+window.eventId = '{{ event_e }}';
 window.scheduleStart = new Date('{{ start.format('Y-m-d\\TH:i:sP') }}');
 window.scheduleSetupTime = {{ schedule.setupTimeInSeconds }};
 window.scheduleTZ = '{{ start.format('P') }}';

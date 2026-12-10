@@ -39,7 +39,7 @@ final class ScheduleColumnController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/columns/edit', name: 'app_schedule_column_edit', methods: ['GET'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/columns/edit', name: 'app_schedule_column_edit', methods: ['GET'])]
     public function edit(#[ValueResolver('schedule_e')] Schedule $schedule): Response
     {
         $extra = $schedule->getExtra();
@@ -63,7 +63,7 @@ final class ScheduleColumnController extends BaseController
 
     #[IsGranted('edit', 'schedule')]
     #[IsCsrfTokenValid('horaro', tokenKey: '_csrf_token')]
-    #[Route('/-/schedules/{schedule_e}/columns', name: 'app_schedule_column_new', methods: ['POST'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/columns', name: 'app_schedule_column_new', methods: ['POST'])]
     public function createNew(
         #[ValueResolver('schedule_e')] Schedule      $schedule,
         #[MapRequestPayload] CreateScheduleColumnDto $dto,
@@ -117,7 +117,7 @@ final class ScheduleColumnController extends BaseController
 
     #[IsGranted('edit', 'schedule')]
     #[IsCsrfTokenValid('horaro', tokenKey: '_csrf_token')]
-    #[Route('/-/schedules/{schedule_e}/columns/fixed/{column_key}', name: 'app_schedule_column_update_fixed', methods: ['PUT'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/columns/fixed/{column_key}', name: 'app_schedule_column_update_fixed', methods: ['PUT'])]
     public function updateFixed(
         #[ValueResolver('schedule_e')] Schedule              $schedule,
         #[MapRequestPayload] CreateScheduleColumnDto         $dto, // we love reusing dtos when possible :D
@@ -153,7 +153,7 @@ final class ScheduleColumnController extends BaseController
 
     #[IsGranted('edit', 'schedule')]
     #[IsCsrfTokenValid('horaro', tokenKey: '_csrf_token')]
-    #[Route('/-/schedules/{schedule_e}/columns/move', name: 'app_schedule_column_move', methods: ['POST'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/columns/move', name: 'app_schedule_column_move', methods: ['POST'])]
     public function moveItems(
         #[ValueResolver('schedule_e')] Schedule              $schedule,
         #[MapRequestPayload] ScheduleColumnMoveDto $dto,
@@ -222,7 +222,7 @@ final class ScheduleColumnController extends BaseController
 
     #[IsGranted('edit', 'schedule')]
     #[IsCsrfTokenValid('horaro', tokenKey: '_csrf_token')]
-    #[Route('/-/schedules/{schedule_e}/columns/{schedule_column_e}', name: 'app_schedule_column_update', methods: ['PUT'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/columns/{schedule_column_e}', name: 'app_schedule_column_update', methods: ['PUT'])]
     public function updateNormal(
         #[ValueResolver('schedule_e')] Schedule              $schedule,
         #[ValueResolver('schedule_column_e')] ScheduleColumn $column,
@@ -250,7 +250,7 @@ final class ScheduleColumnController extends BaseController
 
     #[IsGranted('edit', 'schedule')]
     #[IsCsrfTokenValid('horaro', tokenKey: '_csrf_token')]
-    #[Route('/-/schedules/{schedule_e}/columns/{schedule_column_e}', name: 'app_schedule_column_delete', methods: ['DELETE'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/columns/{schedule_column_e}', name: 'app_schedule_column_delete', methods: ['DELETE'])]
     public function delete(
         #[ValueResolver('schedule_e')] Schedule              $schedule,
         #[ValueResolver('schedule_column_e')] ScheduleColumn $column,

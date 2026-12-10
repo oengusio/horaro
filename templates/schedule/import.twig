@@ -10,7 +10,7 @@
 <ol class="breadcrumb h-jail">
 	<li class="breadcrumb-item"><a href="/-/home">Home</a></li>
 	<li class="breadcrumb-item"><a href="/-/events/{{ event.id|obscurify('event') }}">{{ event.name|shorten(45) }}</a></li>
-	<li class="breadcrumb-item"><a href="/-/schedules/{{ schedule.id|obscurify('schedule') }}">{{ schedule.name|shorten(45) }}</a></li>
+	<li class="breadcrumb-item"><a href="/-/events/{{ event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}">{{ schedule.name|shorten(45) }}</a></li>
 	<li class="breadcrumb-item active">Import…</li>
 </ol>
 </nav>
@@ -24,7 +24,7 @@
 <div class="row">
 	<div class="col-lg-6 col-md-6 col-sm-7">
 		<div class="card card-body">
-			<form method="post" action="/-/schedules/{{ schedule.id|obscurify('schedule') }}/import" enctype="multipart/form-data">
+			<form method="post" action="/-/events/{{ event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}/import" enctype="multipart/form-data">
 				<fieldset>
 					<legend>File Selection</legend>
 					{{ macros.csrf_token() }}

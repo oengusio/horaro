@@ -10,7 +10,7 @@
 <ol class="breadcrumb h-jail">
 	<li class="breadcrumb-item"><a href="/-/home">Home</a></li>
 	<li class="breadcrumb-item"><a href="/-/events/{{ event.id|obscurify('event') }}">{{ event.name|shorten(45) }}</a></li>
-	<li class="breadcrumb-item"><a href="/-/schedules/{{ schedule.id|obscurify('schedule') }}">{{ schedule.name|shorten(45) }}</a></li>
+	<li class="breadcrumb-item"><a href="/-/events/{{ event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}">{{ schedule.name|shorten(45) }}</a></li>
 	<li class="breadcrumb-item active">Import…</li>
 </ol>
 </nav>
@@ -44,11 +44,11 @@
 					</div>
 					<div class="text-center">
 						{{ macros.back_button() }} &ndash; or &ndash;
-						<a href="/-/schedules/{{ schedule.id|obscurify('schedule') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-right"></i> Go to Schedule</a>
+						<a href="/-/events/{{ event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-right"></i> Go to Schedule</a>
 					</div>
 				{% else %}
 					<div class="text-center">
-						<a href="/-/schedules/{{ schedule.id|obscurify('schedule') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-right"></i> Go to Schedule</a>
+						<a href="/-/events/{{ event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-right"></i> Go to Schedule</a>
 					</div>
 				{% endif %}
 			{% endif %}

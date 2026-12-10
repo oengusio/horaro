@@ -86,7 +86,7 @@ export default class Item {
 
     try {
       await fetch(
-        `/-/schedules/${scheduleId}/items/${this.id.value}?_method=DELETE`,
+        `/-/events/${eventId}/schedules/${scheduleId}/items/${this.id.value}?_method=DELETE`,
         {
           method: 'POST',
           headers: {
@@ -114,7 +114,7 @@ export default class Item {
     let url = '';
 
     if (isNew) {
-      url = `/-/schedules/${scheduleId}/items`;
+      url = `/-/events/${eventId}/schedules/${scheduleId}/items`;
 
       patch = {
         length: this.length.value,
@@ -127,7 +127,7 @@ export default class Item {
         patch.columns[name] = this[name].value;
       });
     } else {
-      url = `/-/schedules/${scheduleId}/items/${itemId}?_method=PATCH`;
+      url = `/-/events/${eventId}/schedules/${scheduleId}/items/${itemId}?_method=PATCH`;
     }
 
     this.busy.value = true;
