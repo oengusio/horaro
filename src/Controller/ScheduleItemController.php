@@ -41,7 +41,7 @@ final class ScheduleItemController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/items', name: 'app_schedule_item_new', methods: ['POST'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/items', name: 'app_schedule_item_new', methods: ['POST'])]
     public function create(
         #[ValueResolver('schedule_e')] Schedule    $schedule,
         #[MapRequestPayload] CreateScheduleItemDto $createDto,
@@ -81,7 +81,7 @@ final class ScheduleItemController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/items/move', name: 'app_schedule_item_move', methods: ['POST'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/items/move', name: 'app_schedule_item_move', methods: ['POST'])]
     public function moveItem(
         #[ValueResolver('schedule_e')] Schedule  $schedule,
         #[MapRequestPayload] ScheduleItemMoveDto $dto,
@@ -150,7 +150,7 @@ final class ScheduleItemController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/items/{schedule_item_e}', name: 'app_schedule_item_update', methods: ['PATCH'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/items/{schedule_item_e}', name: 'app_schedule_item_update', methods: ['PATCH'])]
     public function update(
         #[ValueResolver('schedule_e')] Schedule          $schedule,
         #[ValueResolver('schedule_item_e')] ScheduleItem $scheduleItem,
@@ -183,7 +183,7 @@ final class ScheduleItemController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/items/{schedule_item_e}', name: 'app_schedule_item_delete', methods: ['DELETE'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/items/{schedule_item_e}', name: 'app_schedule_item_delete', methods: ['DELETE'])]
     public function deleteItem(
         #[ValueResolver('schedule_e')] Schedule  $schedule,
         #[ValueResolver('schedule_item_e')] ScheduleItem $scheduleItem,

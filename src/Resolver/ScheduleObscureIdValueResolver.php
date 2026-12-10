@@ -31,7 +31,20 @@ readonly class ScheduleObscureIdValueResolver implements ValueResolverInterface
 
         $decoded = $this->obscurityCodec->decode($scheduleId, 'schedule');
 
-        $foundSchedule = $this->repository->findOneBy(['id' => $decoded]);
+        $searchParams = ['id' => $decoded];
+
+        // Helps with fuckery of events routes, not likely to be needed tbh
+        if ($eventHash = $request->attributes->get('event_e')) {
+            $eventId = $this->obscurityCodec->decode($eventHash, 'event');
+
+            if ($eventId === null) {
+                throw new ScheduleNotFoundException();
+            }
+
+            $searchParams['event'] = $eventId;
+        }
+
+        $foundSchedule = $this->repository->findOneBy($searchParams);
 
         if (!$foundSchedule) {
             throw new ScheduleNotFoundException();

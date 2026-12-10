@@ -26,11 +26,11 @@ final class ScheduleController extends BaseController
 {
     #[IsGranted('edit', 'event')]
     #[Route('/-/events/{event_e}/schedules/new', name: 'app_backend_schedule_new', methods: ['GET', 'POST'])]
-    public function newScheduleForm(Request $request, #[ValueResolver('event_e')] Event $event): Response
+    public function newScheduleForm(Request $request, string $event_e, #[ValueResolver('event_e')] Event $event): Response
     {
         if ($this->exceedsMaxSchedules($event)) {
             return $this->redirectToRoute('app_backend_event_detail', [
-                'event_e' => $this->encodeID($event->getId(), ObscurityCodec::EVENT),
+                'event_e' => $event_e,
             ]);
         }
 
@@ -79,6 +79,7 @@ final class ScheduleController extends BaseController
             $this->addSuccessMsg('Your new schedule has been created.');
 
             return $this->redirectToRoute('app_backend_schedule_detail', [
+                'event_e' => $event_e,
                 'schedule_e' => $this->encodeID($schedule->getId(), ObscurityCodec::SCHEDULE),
             ]);
         }
@@ -87,8 +88,8 @@ final class ScheduleController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}', name: 'app_backend_schedule_detail', methods: ['GET'])]
-    public function index(#[ValueResolver('schedule_e')] Schedule $schedule): Response
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}', name: 'app_backend_schedule_detail', methods: ['GET'])]
+    public function index(string $event_e, #[ValueResolver('schedule_e')] Schedule $schedule): Response
     {
         $items = [];
         $columnIDs = [];
@@ -120,6 +121,7 @@ final class ScheduleController extends BaseController
 
         return $this->render('schedule/detail.twig', [
             'schedule' => $schedule,
+            'event_e' => $event_e,
             'items' => $items ?: null,
             'columns' => $columnIDs,
             'optionsColumnId' => $optionsColumnId,
@@ -128,8 +130,8 @@ final class ScheduleController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/edit', name: 'app_backend_schedule_edit', methods: ['GET', 'PUT'])]
-    public function editSchedule(Request $request, #[ValueResolver('schedule_e')] Schedule $schedule): Response
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/edit', name: 'app_backend_schedule_edit', methods: ['GET', 'PUT'])]
+    public function editSchedule(Request $request, string $event_e, #[ValueResolver('schedule_e')] Schedule $schedule): Response
     {
         $form = $this->createForm(ScheduleType::class, CreateScheduleDto::fromSchedule($schedule), [
             'method' => 'PUT',
@@ -167,6 +169,7 @@ final class ScheduleController extends BaseController
             $this->addSuccessMsg('Your schedule has been updated.');
 
             return $this->redirectToRoute('app_backend_schedule_detail', [
+                'event_e' => $event_e,
                 'schedule_e' => $this->encodeID($schedule->getId(), ObscurityCodec::SCHEDULE),
             ]);
         }
@@ -175,9 +178,10 @@ final class ScheduleController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/description', name: 'app_backend_schedule_edit_save_description', methods: ['PUT'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/description', name: 'app_backend_schedule_edit_save_description', methods: ['PUT'])]
     public function saveDescription(
         Request                                 $request,
+        string                                  $event_e,
         #[ValueResolver('schedule_e')] Schedule $schedule,
     ): Response
     {
@@ -202,6 +206,7 @@ final class ScheduleController extends BaseController
             $this->addSuccessMsg('Your schedule description has been updated.');
 
             return $this->redirectToRoute('app_backend_schedule_detail', [
+                'event_e' => $event_e,
                 'schedule_e' => $this->encodeID($schedule->getId(), ObscurityCodec::SCHEDULE),
             ]);
         }
@@ -212,7 +217,7 @@ final class ScheduleController extends BaseController
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/delete', name: 'app_backend_schedule_delete_confirmation', methods: ['GET'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/delete', name: 'app_backend_schedule_delete_confirmation', methods: ['GET'])]
     public function confirmDelete(#[ValueResolver('schedule_e')] Schedule $schedule): Response
     {
         return $this->render('schedule/confirmation.twig', ['schedule' => $schedule]);
@@ -220,23 +225,21 @@ final class ScheduleController extends BaseController
 
     #[IsGranted('edit', 'schedule')]
     #[IsCsrfTokenValid('horaro', tokenKey: '_csrf_token')]
-    #[Route('/-/schedules/{schedule_e}', name: 'app_backend_schedule_delete', methods: ['DELETE'])]
-    public function delete(#[ValueResolver('schedule_e')] Schedule $schedule): Response
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}', name: 'app_backend_schedule_delete', methods: ['DELETE'])]
+    public function delete(string $event_e, #[ValueResolver('schedule_e')] Schedule $schedule): Response
     {
-        $eventId = $schedule->getEvent()->getId();
-
         $this->entityManager->remove($schedule);
         $this->entityManager->flush();
 
         $this->addSuccessMsg('The requested schedule has been deleted.');
 
         return $this->redirectToRoute('app_backend_event_detail', [
-            'event_e' => $this->encodeID($eventId, ObscurityCodec::EVENT),
+            'event_e' => $event_e,
         ]);
     }
 
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/export', name: 'app_backend_schedule_export', methods: ['GET'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/export', name: 'app_backend_schedule_export', methods: ['GET'])]
     public function exportSchedule(
         ScheduleTransformerService              $transformerService,
         #[ValueResolver('schedule_e')] Schedule $schedule,

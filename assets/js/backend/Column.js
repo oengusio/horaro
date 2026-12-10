@@ -77,7 +77,7 @@ export default class Column {
 
     try {
       await fetch(
-        `/-/schedules/${scheduleId}/columns/${this.id.value}?_method=DELETE`,
+        `/-/events/${eventId}/schedules/${scheduleId}/columns/${this.id.value}?_method=DELETE`,
         {
           method: 'POST',
           headers: {
@@ -101,7 +101,7 @@ export default class Column {
 
     const colId = this.id.value;
     const isNew = colId === -1;
-    let url = `/-/schedules/${window.scheduleId}/columns`;
+    let url = `/-/events/${window.eventId}/schedules/${window.scheduleId}/columns`;
 
     if (this.fixed) {
       url += '/fixed';

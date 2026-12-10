@@ -8,7 +8,7 @@
 <ol class="breadcrumb h-jail">
 	<li class="breadcrumb-item"><a href="/-/home">Home</a></li>
 	<li class="breadcrumb-item"><a href="/-/events/{{ schedule.event.id|obscurify('event') }}">{{ schedule.event.name|shorten(45) }}</a></li>
-	<li class="breadcrumb-item"><a href="/-/schedules/{{ schedule.id|obscurify('schedule') }}">{{ schedule.name|shorten(45) }}</a></li>
+	<li class="breadcrumb-item"><a href="/-/events/{{ schedule.event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}">{{ schedule.name|shorten(45) }}</a></li>
 	<li class="breadcrumb-item active">Edit Columns…</li>
 </ol>
 </nav>
@@ -26,6 +26,7 @@
 </div>
 
 <script>
+    window.eventId = '{{ schedule.event.id|obscurify('event')|raw }}';
     window.scheduleId = '{{ schedule.id|obscurify('schedule')|raw }}';
     window.columnData = {{ columns|json_encode|raw }};
 </script>
@@ -93,7 +94,7 @@
 		against the 10 column limit), <strong>but are still included in the API</strong>.</p>
 
 		<p>If you want to hide them completely (even in the API), configure a &quot;hidden column
-		secret&quot; in <a href="/-/schedules/{{ schedule.id|obscurify('schedule') }}/edit">this schedule's
+		secret&quot; in <a href="/-/events/{{ schedule.event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}/edit">this schedule's
 		settings</a>. When set, the columns and their data will only be returned when this secret is
 		given like so:</p>
 
