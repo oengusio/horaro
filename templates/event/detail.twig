@@ -2,6 +2,8 @@
 
 {% block title %}{{ event.name }}{% endblock %}
 
+{% set eventId = event.id|obscurify('event')  %}
+
 {% block content %}
     <nav aria-label="breadcrumb"><ol class="breadcrumb h-jail">
         <li class="breadcrumb-item"><a href="/-/home">Home</a></li>
@@ -20,7 +22,7 @@
                 {% for schedule in event.schedules %}
                     <div class="col-lg-4 col-md-6 col-sm-6 col-12 mb-3">
                         <div class="card card-body">
-                            <h4><a href="/-/schedules/{{ schedule.id|obscurify('schedule') }}">
+                            <h4><a href="/-/events/{{ eventId  }}/schedules/{{ schedule.id|obscurify('schedule') }}">
                                     <span><i class="fa-regular fa-calendar-days fa-3x"></i></span>
                                     <span>{{ schedule.name|shorten(45) }}</span>
                                 </a></h4>
@@ -31,7 +33,7 @@
                 {% if not isFull %}
                     <div class="col-lg-4 col-md-6 col-sm-6 col-12">
                         <div class="card card-body h-adder">
-                            <h4><a href="/-/events/{{ event.id|obscurify('event') }}/schedules/new" class="text-muted">
+                            <h4><a href="/-/events/{{ eventId  }}/schedules/new" class="text-muted">
                                     <span><i class="fa-solid fa-plus fa-3x"></i></span>
                                     <span>New…</span>
                                 </a></h4>
@@ -51,7 +53,7 @@
         <div class="col-lg-4 col-md-5">
             <div class="card card-body">
                 <fieldset>
-                    <legend>Event Information <a href="/-/events/{{ event.id|obscurify('event') }}/edit" class="btn btn-link btn-sm float-right">Edit…</a></legend>
+                    <legend>Event Information <a href="/-/events/{{ eventId }}/edit" class="btn btn-link btn-sm float-right">Edit…</a></legend>
 
                     <dl class="h-indented">
                         <dt>Name</dt>
@@ -102,7 +104,7 @@
                     </dl>
 
                     <div class="text-center">
-                        <a href="/-/events/{{ event.id|obscurify('event') }}/delete" class="btn btn-warning btn-sm"><i class="fa-solid fa-trash"></i> Delete Event</a>
+                        <a href="/-/events/{{ eventId  }}/delete" class="btn btn-warning btn-sm"><i class="fa-solid fa-trash"></i> Delete Event</a>
                     </div>
                 </fieldset>
             </div>

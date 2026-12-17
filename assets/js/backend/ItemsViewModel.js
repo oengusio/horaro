@@ -87,7 +87,7 @@ export default class ItemsViewModel {
 
     item.busy.value = true;
 
-    await fetch(`/-/schedules/${scheduleId}/items/move`, {
+    await fetch(`/-/events/${eventId}/schedules/${scheduleId}/items/move`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

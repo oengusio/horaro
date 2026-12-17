@@ -21,7 +21,7 @@ use function in_array;
 final class ScheduleImportController extends BaseController
 {
     #[IsGranted('edit', 'schedule')]
-    #[Route('/-/schedules/{schedule_e}/import', name: 'app_schedule_import', methods: ['GET'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/import', name: 'app_schedule_import', methods: ['GET'])]
     public function importForm(#[ValueResolver('schedule_e')] Schedule $schedule): Response
     {
         return $this->renderForm($schedule);
@@ -29,7 +29,7 @@ final class ScheduleImportController extends BaseController
 
     #[IsGranted('edit', 'schedule')]
     #[IsCsrfTokenValid('horaro', tokenKey: '_csrf_token')]
-    #[Route('/-/schedules/{schedule_e}/import', name: 'app_schedule_import_submit', methods: ['POST'])]
+    #[Route('/-/events/{event_e}/schedules/{schedule_e}/import', name: 'app_schedule_import_submit', methods: ['POST'])]
     public function importAction(
         Request $request,
         JsonImporter $jsonImporter,

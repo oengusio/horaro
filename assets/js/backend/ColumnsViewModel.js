@@ -122,7 +122,7 @@ export default class ColumnsViewModel {
 
     col.busy.value = true;
 
-    await fetch(`/-/schedules/${scheduleId}/columns/move`, {
+    await fetch(`/-/events/${eventId}/schedules/${scheduleId}/columns/move`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
