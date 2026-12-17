@@ -62,8 +62,9 @@
 			<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"><i class="fa-regular fa-calendar-days"></i> My Schedules</a>
 			<div class="dropdown-menu">
 				{% for event in app.user.events %}
+                    {% set eventId = event.id|obscurify('event') %}
 					{% for schedule in event.schedules %}
-					<a href="/-/events/{{ event.id|obscurify('event') }}/schedules/{{ schedule.id|obscurify('schedule') }}" class="dropdown-item h-jail">{{ schedule.name|shorten(20) }} <small>({{ event.name|shorten(35) }})</small></a>
+					<a href="/-/events/{{ eventId }}/schedules/{{ schedule.id|obscurify('schedule') }}" class="dropdown-item h-jail">{{ schedule.name|shorten(20) }} <small>({{ event.name|shorten(35) }})</small></a>
 					{% endfor %}
 				{% endfor %}
 
