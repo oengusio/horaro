@@ -2,6 +2,7 @@
 
 namespace App\Horaro\Service;
 
+use App\Horaro\Library\MarkdownInterface;
 use App\Horaro\Library\Transformer\Schedule\BaseTransformer;
 use App\Horaro\Library\Transformer\Schedule\CsvTransformer;
 use App\Horaro\Library\Transformer\Schedule\ICalTransformer;
@@ -20,6 +21,7 @@ class ScheduleTransformerService
     public function __construct(
         private readonly ObscurityCodecService $obscurityCodecService,
         private readonly RequestStack $requestStack,
+        private readonly MarkdownInterface $markdown,
     )
     {
         $this->transformers = [
@@ -37,6 +39,6 @@ class ScheduleTransformerService
             throw new \InvalidArgumentException('Unknown transformer for '.$format);
         }
 
-        return new $this->transformers[$format]($this->obscurityCodecService, $this->requestStack);
+        return new $this->transformers[$format]($this->obscurityCodecService, $this->requestStack, $this->markdown);
     }
 }

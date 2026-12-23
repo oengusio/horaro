@@ -2,11 +2,12 @@
 
 namespace App\Horaro\Service;
 
+use App\Horaro\Library\MarkdownInterface;
 use HTMLPurifier;
 use HTMLPurifier_Config;
 use League\CommonMark\CommonMarkConverter;
 
-class MarkdownService
+class MarkdownService implements MarkdownInterface
 {
     private readonly HTMLPurifier $purifier;
     private readonly CommonMarkConverter $converter;

@@ -2,11 +2,14 @@
 
 namespace App\Entity;
 
+use AllowDynamicProperties;
 use App\Horaro\Library\ReadableTime;
 use App\Repository\ScheduleItemRepository;
+use DateTimeZone;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+#[AllowDynamicProperties]
 #[ORM\Table(name: 'schedule_items')]
 #[ORM\Entity(repositoryClass: ScheduleItemRepository::class)]
 class ScheduleItem
@@ -76,9 +79,15 @@ class ScheduleItem
         return $this;
     }
 
-    public function getScheduled(): ?\DateTimeInterface
+    public function getScheduled(?DateTimeZone $timezone = null): ?\DateTimeInterface
     {
-        return $this->scheduled;
+        $scheduled = clone $this->scheduled;
+
+		if ($timezone) {
+			$scheduled->setTimezone($timezone);
+		}
+
+		return $scheduled;
     }
 
     public function setScheduled(\DateTimeInterface $scheduled): static

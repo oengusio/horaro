@@ -3,6 +3,7 @@
 namespace App\Horaro\Library\Transformer\Schedule;
 
 use App\Entity\Schedule;
+use App\Horaro\Library\MarkdownInterface;
 use App\Horaro\Service\ObscurityCodecService;
 use Doctrine\Common\Collections\Collection;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -12,6 +13,7 @@ abstract class BaseTransformer
     public function __construct(
         private readonly ObscurityCodecService $codec,
         protected readonly RequestStack $requestStack,
+        protected readonly MarkdownInterface $md,
     ) {}
 
     abstract function getContentType(): string;

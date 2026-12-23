@@ -67,6 +67,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
           # premature optimalisation: use as little ssh connections as possible
+          # TODO: can use `readlink` to move it to the right place instead of being in public html
           script: |
             touch ~/domains/${{ env.HORARO_DOMAIN }}/public_html/maintenance
             ln -s ~/domains/${{ env.HORARO_DOMAIN }}/config/parameters.yml ${{ env.HORARO_DEPLOY_PATH }}/config/parameters.yml

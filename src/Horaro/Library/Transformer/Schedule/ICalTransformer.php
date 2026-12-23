@@ -4,13 +4,10 @@ namespace App\Horaro\Library\Transformer\Schedule;
 
 use App\Entity\Schedule;
 use App\Entity\ScheduleItem;
-use App\Horaro\Library\Transformer\Schedule\BaseTransformer;
 
 class ICalTransformer extends BaseTransformer
 {
     const DATE_FORMAT = 'Ymd\THis\Z';
-
-    private $md; // TODO: markdown
 
     function getContentType(): string
     {
@@ -26,8 +23,8 @@ class ICalTransformer extends BaseTransformer
     {
         $utc         = new \DateTimeZone('UTC');
         $now         = new \DateTime('now', $utc);
-        $tz          = $schedule->getTimezone();
-        $scheduled   = $schedule->getUTCStart();
+        // $tz          = $schedule->getTimezone();
+        // $scheduled   = $schedule->getUTCStart();
         $columns     = $this->getEffectiveColumns($schedule, $withHiddenColumns);
         $columnNames = [];
         $columnIDs   = [];
@@ -51,7 +48,7 @@ class ICalTransformer extends BaseTransformer
 
         foreach ($schedule->getScheduledItems() as $item) {
             $extra       = $item->getExtra();
-            $summary     = isset($extra[$summaryCol]) ? $extra[$summaryCol] : '(unnamed)';
+            $summary     = $extra[$summaryCol] ?? '(unnamed)';
             $description = [];
 
             if ($this->md) {
