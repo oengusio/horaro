@@ -22,7 +22,7 @@ class ScheduleItem
     #[ORM\Column]
     private ?int $position = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
+    #[ORM\Column(type: Types::TIME_IMMUTABLE)]
     private ?\DateTimeInterface $length = null;
 
     #[ORM\ManyToOne(inversedBy: 'items')]

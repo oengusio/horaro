@@ -106,7 +106,7 @@ final class ScheduleImportController extends BaseController
         ]);
     }
 
-    protected function renderForm(Schedule $schedule, array $result = null) {
+    protected function renderForm(Schedule $schedule, ?array $result = null) {
         return $this->render('schedule/import.twig', [
             'schedule' => $schedule,
             'result'   => $result,

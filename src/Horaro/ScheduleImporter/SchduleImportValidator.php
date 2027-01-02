@@ -42,7 +42,7 @@ class SchduleImportValidator
         return $this->result;
     }
 
-    public function validateName($name, Event $event, Schedule $ref = null): string
+    public function validateName($name, Event $event, ?Schedule $ref = null): string
     {
         $name = trim($name);
 
@@ -53,7 +53,7 @@ class SchduleImportValidator
         return $name;
     }
 
-    public function validateSlug($slug, Event $event, Schedule $ref = null, $throwUp = false): string
+    public function validateSlug($slug, Event $event, ?Schedule $ref = null, $throwUp = false): string
     {
         $slug = trim($slug);
 
@@ -77,7 +77,7 @@ class SchduleImportValidator
         return $slug;
     }
 
-    public function validateTimezone($timezone, Event $event, Schedule $ref = null, $throwUp = false): string {
+    public function validateTimezone($timezone, Event $event, ?Schedule $ref = null, $throwUp = false): string {
         $timezone  = trim($timezone);
         $timezones = \DateTimeZone::listIdentifiers();
 
@@ -90,7 +90,7 @@ class SchduleImportValidator
         return $timezone;
     }
 
-    public function validateStart($date, $time, Event $event, Schedule $ref = null, $throwUp = false): \DateTime|false|null
+    public function validateStart($date, $time, Event $event, ?Schedule $ref = null, $throwUp = false): \DateTime|false|null
     {
         $this->setFilteredValue('start_date', $date);
         $this->setFilteredValue('start_time', $time);
@@ -135,7 +135,7 @@ class SchduleImportValidator
         return $okay ? \DateTime::createFromFormat('Y-m-d G:i', "$date $time") : null;
     }
 
-    public function validateWebsite($website, Event $event, Schedule $ref = null, $throwUp = false): ?string
+    public function validateWebsite($website, Event $event, ?Schedule $ref = null, $throwUp = false): ?string
     {
         $website = trim($website);
 
@@ -150,7 +150,7 @@ class SchduleImportValidator
         return $website === '' ? null : $website;
     }
 
-    public function validateTwitterAccount($account, Event $event, Schedule $ref = null, $throwUp = false): ?string
+    public function validateTwitterAccount($account, Event $event, ?Schedule $ref = null, $throwUp = false): ?string
     {
         $account = trim($account);
 
@@ -166,7 +166,7 @@ class SchduleImportValidator
         return $account === '' ? null : $account;
     }
 
-    public function validateTwitchAccount($account, Event $event, Schedule $ref = null, $throwUp = false): ?string
+    public function validateTwitchAccount($account, Event $event, ?Schedule $ref = null, $throwUp = false): ?string
     {
         $account = trim($account);
 
@@ -177,7 +177,7 @@ class SchduleImportValidator
         return $account === '' ? null : $account;
     }
 
-    public function validateTheme($theme, Event $event, Schedule $ref = null, $throwUp = false) {
+    public function validateTheme($theme, Event $event, ?Schedule $ref = null, $throwUp = false) {
         $theme = trim($theme);
 
         if (!in_array($theme, array_keys($this->themes), true)) {
@@ -219,7 +219,7 @@ class SchduleImportValidator
         return $secret === '' ? null : $secret;
     }
 
-    public function validateSetupTime($time, Event $event, Schedule $ref = null, $throwUp = false): \DateTime|false|string|null
+    public function validateSetupTime($time, Event $event, ?Schedule $ref = null, $throwUp = false): \DateTime|false|string|null
     {
         $parser = new ReadableTime();
         $time   = trim($time);

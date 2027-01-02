@@ -229,7 +229,7 @@ class CreateScheduleDto
         return $dto;
     }
 
-    private static function safeReadableTime(\DateTime|null $time): string
+    private static function safeReadableTime(\DateTimeInterface|null $time): string
     {
         if (!$time) return '';
 

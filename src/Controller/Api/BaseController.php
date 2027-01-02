@@ -46,7 +46,7 @@ class BaseController extends \App\Controller\BaseController
         return $rootScope->toArray();
     }
 
-    protected function respondWithCollection($collection, TransformerAbstract $transformer, PagerInterface $pager = null, $dataKey = 'data', $status = 200): JsonResponse
+    protected function respondWithCollection($collection, TransformerAbstract $transformer, ?PagerInterface $pager = null, $dataKey = 'data', $status = 200): JsonResponse
     {
         $collection = new Resource\Collection($collection, $transformer, $dataKey);
         $data       = $this->transform($collection);

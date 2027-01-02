@@ -156,7 +156,7 @@ class TwigUtils {
     }
 
     // TODO: make full util class
-    public function readableTime(?\DateTime $time = null): string
+    public function readableTime(?\DateTimeInterface $time = null): string
     {
         if (!$time) return '';
 

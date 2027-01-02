@@ -18,12 +18,12 @@ abstract class BaseTransformer extends TransformerAbstract
         $this->baseUri = $requestStack->getCurrentRequest()->getUriForPath('');
     }
 
-    protected function encodeID(int $id, string $entityType = null): string
+    protected function encodeID(int $id, ?string $entityType = null): string
     {
         return $this->obscurityCodec->encode($id, $entityType);
     }
 
-    protected function decodeID(string $hash, string $entityType = null): ?int
+    protected function decodeID(string $hash, ?string $entityType = null): ?int
     {
         return $this->obscurityCodec->decode($hash, $entityType);
     }

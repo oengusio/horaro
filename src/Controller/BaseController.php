@@ -86,7 +86,7 @@ abstract class BaseController extends AbstractController
         return $this->entityManager->getRepository(ScheduleColumn::class)->count(['schedule' => $s, 'hidden' => false]) >= 10;
     }
 
-    protected function setCachingHeader(Response $response, $resourceType, ?\DateTime $lastModified = null)
+    protected function setCachingHeader(Response $response, $resourceType, ?\DateTimeInterface $lastModified = null)
     {
         if ($lastModified) {
             $response->setLastModified($lastModified);

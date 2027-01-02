@@ -10,6 +10,17 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Output\OutputInterface;
 
+use function sha1;
+use function rename;
+use function implode;
+use function in_array;
+use function sha1_file;
+use function file_exists;
+use function json_decode;
+use function file_get_contents;
+use function file_put_contents;
+use function mb_internal_encoding;
+
 #[AsCommand(name: 'horaro:mirror-gdq')]
 class MirrorGDQCommand
 {
@@ -40,11 +51,11 @@ class MirrorGDQCommand
     }
 
     private function getName(object $item): ?string {
-        if ($item->display_name) {
+        if (isset($item->display_name) && $item->display_name) {
             return $item->display_name;
         }
 
-        if ($item->name) {
+        if (isset($item->name) && $item->name) {
             return $item->name;
         }
 
@@ -115,7 +126,7 @@ class MirrorGDQCommand
             $log = $importer->import($filename, $schedule, false, false);
 
             foreach ($log as $logItem) {
-                $output->writeln($logItem);
+                $output->writeln(implode(': ', $logItem));
             }
         } catch (\Exception $e) {
             print_r($e);

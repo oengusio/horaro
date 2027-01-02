@@ -50,7 +50,7 @@ class ReadableTime
         return \DateTime::createFromFormat('U', $time);
     }
 
-    public function stringify(\DateTime $time): string {
+    public function stringify(\DateTimeInterface $time): string {
         // do not use format('U') and then decode down, because we often read times
         // from the database, which is read using the system timezone, which is not
         // UTC (at least we don't enforce it).
@@ -68,7 +68,7 @@ class ReadableTime
         return implode(' ', $result);
     }
 
-    public static function dateTimeToSeconds(?\DateTime $dt = null) {
+    public static function dateTimeToSeconds(?\DateTimeInterface $dt = null) {
         if (!$dt) {
             return 0;
         }
@@ -78,7 +78,7 @@ class ReadableTime
         return $parts[0] * 3600 + $parts[1] * 60 + intval($parts[2]);
     }
 
-    public static function dateTimeToISODuration(?\DateTime $dt = null) {
+    public static function dateTimeToISODuration(?\DateTimeInterface $dt = null) {
         if (!$dt) {
             return 'PT0S';
         }
@@ -92,7 +92,7 @@ class ReadableTime
         return $iso;
     }
 
-    public static function dateTimeToDateInterval(?\DateTime $dt = null): \DateInterval {
+    public static function dateTimeToDateInterval(?\DateTimeInterface $dt = null): \DateInterval {
         return new \DateInterval(static::dateTimeToISODuration($dt));
     }
 }
