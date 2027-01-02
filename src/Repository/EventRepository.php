@@ -39,7 +39,7 @@ class EventRepository extends ServiceEntityRepository
                     ->getResult();
     }
 
-    public function countEvents(User $user = null): int {
+    public function countEvents(?User $user = null): int {
         $dql = 'SELECT COUNT(e.id) FROM App\Entity\Event e';
 
         if ($user) {

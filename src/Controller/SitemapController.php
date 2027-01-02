@@ -61,7 +61,7 @@ final class SitemapController extends BaseController
         }
     }
 
-    protected function addUrl(Request $request, \XMLWriter $xml, $url, ?\DateTime $lastmod = null, ?string $changefreq = null, ?int $priority = null) {
+    protected function addUrl(Request $request, \XMLWriter $xml, $url, ?\DateTimeInterface $lastmod = null, ?string $changefreq = null, ?int $priority = null) {
         static $root = null;
 
         if ($root === null) {

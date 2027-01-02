@@ -122,7 +122,7 @@ final class UserController extends BaseController
         return $this->redirect('/-/admin/users');
     }
 
-    protected function renderForm(User $user, array $result = null): Response
+    protected function renderForm(User $user, ?array $result = null): Response
     {
         return $this->render('admin/users/form.twig', [
             'result'    => $result,

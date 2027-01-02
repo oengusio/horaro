@@ -135,7 +135,7 @@ final class ScheduleController extends BaseController
         return $this->redirect('/-/admin/schedules');
     }
 
-    protected function renderForm(Schedule $schedule, array $result = null): Response
+    protected function renderForm(Schedule $schedule, ?array $result = null): Response
     {
         $itemRepo = $this->itemRepository;
         $timezones = \DateTimeZone::listIdentifiers();

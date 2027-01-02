@@ -149,7 +149,7 @@ final class ProfileController extends BaseController
         return $this->renderOAuthForm($user, $form);
     }
 
-    protected function renderForm(User $user, FormInterface $form, FormInterface $passwordForm = null): ?Response
+    protected function renderForm(User $user, FormInterface $form, ?FormInterface $passwordForm = null): ?Response
     {
         $passwordForm = $passwordForm ?? $this->createForm(PasswordUpdateType::class, new UpdatePasswordDto());
 
@@ -161,7 +161,7 @@ final class ProfileController extends BaseController
         ]);
     }
 
-    protected function renderOAuthForm(User $user, FormInterface $form = null): Response
+    protected function renderOAuthForm(User $user, ?FormInterface $form = null): Response
     {
         $form = $form ?? $this->createForm(CurrentPasswordType::class, new DeletePasswordDto());
 

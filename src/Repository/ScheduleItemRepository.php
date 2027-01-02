@@ -53,7 +53,7 @@ class ScheduleItemRepository extends ServiceEntityRepository
                   ->getResult();
     }
 
-    public function countItems(Schedule $schedule = null): int {
+    public function countItems(?Schedule $schedule = null): int {
         $dql = 'SELECT COUNT(i.id) FROM App\Entity\ScheduleItem i';
 
         if ($schedule) {

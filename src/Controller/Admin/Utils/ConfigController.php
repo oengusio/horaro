@@ -40,7 +40,7 @@ class ConfigController extends BaseController
         return $this->redirect('/-/admin/utils/config');
     }
 
-    protected function renderForm(Config|array $config = null, $result = null) {
+    protected function renderForm(Config|array|null $config = null, $result = null) {
         return $this->render('admin/utils/config.twig', [
             'config'    => $config,
             'languages' => $this->getLanguages(),

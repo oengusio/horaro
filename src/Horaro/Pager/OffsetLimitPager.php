@@ -15,7 +15,7 @@ class OffsetLimitPager implements PagerInterface
     protected $maxSize;
     protected $collection;
 
-    public function __construct(Request $request, $pageSize = 20, $maxPageSize = 100, Collection $collection = null) {
+    public function __construct(Request $request, $pageSize = 20, $maxPageSize = 100, ?Collection $collection = null) {
         $this->request     = $request;
         $this->defaultSize = (int) $pageSize;
         $this->maxSize     = (int) $maxPageSize;

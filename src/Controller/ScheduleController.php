@@ -273,7 +273,7 @@ final class ScheduleController extends BaseController
         ]);
     }
 
-    protected function renderForm(Event $event, FormInterface $form, Schedule $schedule = null, FormInterface $descriptionForm = null): Response
+    protected function renderForm(Event $event, FormInterface $form, ?Schedule $schedule = null, ?FormInterface $descriptionForm = null): Response
     {
         $timezones = \DateTimeZone::listIdentifiers();
         $descriptionForm = $schedule

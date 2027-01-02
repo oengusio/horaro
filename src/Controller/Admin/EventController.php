@@ -143,7 +143,7 @@ final class EventController extends BaseController
         return $this->redirect('/-/admin/events');
     }
 
-    protected function renderForm(Event $event, array $result = null): Response
+    protected function renderForm(Event $event, ?array $result = null): Response
     {
         $featured = $this->config->getByKey('featured_events', [])->getValue();
 

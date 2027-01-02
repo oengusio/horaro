@@ -35,7 +35,7 @@ class Schedule
     #[ORM\Column(length: 255)]
     private ?string $timezone = null;
 
-    #[ORM\Column(type: Types::DATETIMETZ_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
     private ?\DateTimeInterface $start = null;
 
     #[ORM\Column(length: 255)]
@@ -62,13 +62,13 @@ class Schedule
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE, length: 255, nullable: true)]
+    #[ORM\Column(type: Types::TIME_IMMUTABLE, length: 255, nullable: true)]
     private ?\DateTimeInterface $setup_time = null;
 
     #[ORM\Column]
     private ?int $max_items = null;
 
-    #[ORM\Column(type: Types::DATETIMETZ_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
     private ?\DateTimeInterface $updated_at = null;
 
     #[ORM\Column(length: 255)]
@@ -501,10 +501,10 @@ class Schedule
 
     public function getLocalUpdatedAt(): \DateTimeInterface
     {
-        $local = $this->getUpdatedAt();
-        $local->setTimezone($this->getTimezoneInstance());
+        $updatedAt = $this->getUpdatedAt();
+        $local = new \DateTime('@'.$updatedAt->format('U.u'));
 
-        return $local;
+        return $local->setTimezone($this->getTimezoneInstance());
     }
 
     public function getScheduledItems(): ScheduleItemIterator
